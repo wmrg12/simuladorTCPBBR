@@ -205,7 +205,7 @@ input[type=range]::-webkit-slider-thumb:active {
   background: linear-gradient(135deg, #90A955, #4F772D);
 }
 
-/*  Zona principal  */
+/*principal  */
 .principal {
   display: flex;
   flex-direction: column;
@@ -255,12 +255,12 @@ input[type=range]::-webkit-slider-thumb:active {
 
 /* Panel */
 .panel-log {
-  height: 18.75rem;
-  flex-shrink: 0;
-  border-top: 0.125rem solid var(--borde);
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
 }
 
 .cabecera-log {
@@ -281,22 +281,6 @@ input[type=range]::-webkit-slider-thumb:active {
   letter-spacing: 0.05em;
 }
 
-.cabecera-log button {
-  font-family: 'Baloo 2', cursive;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: var(--texto3);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.1875rem 0.5rem;
-  border-radius: var(--radio-pill);
-}
-
-.cabecera-log button:hover {
-  background: var(--fondo3);
-  color: var(--texto2);
-}
 
 /* Tabla  */
 .scroll-log {

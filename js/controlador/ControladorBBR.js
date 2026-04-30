@@ -20,7 +20,6 @@ export class ControladorBBR {
     this.tiempoInicio = performance.now();
     this.ultimoLog = this.tiempoInicio;
     this.tiempoPausa = this.tiempoInicio;
-    this.vista.inicializarGraficas();
     this.modelo = crearModelo(this.vista.leerParametros());
 
     this.vista.vincularEventos({
@@ -55,7 +54,6 @@ export class ControladorBBR {
 
     this.modelo = crearModelo(this.vista.leerParametros());
     this.vista.limpiarHistorial();
-    this.vista.actualizarGraficas();
     this.vista.renderizarLog();
   }
 
@@ -77,7 +75,6 @@ export class ControladorBBR {
       }
 
       this.modelo.t = (timestamp - this.tiempoInicio) / 1000;
-      this.vista.empujarHistorial(this.modelo);
 
       if (timestamp - this.ultimoLog >= 1000) {
         this.vista.empujarLog(this.modelo, this.ultimoEvento);
@@ -86,7 +83,6 @@ export class ControladorBBR {
         this.vista.renderizarLog();
       }
 
-      this.vista.actualizarGraficas();
       this.vista.renderizarMetricas(this.modelo);
     }
 
